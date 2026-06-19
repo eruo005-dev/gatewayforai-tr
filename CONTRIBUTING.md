@@ -1,13 +1,13 @@
 # Katkıda Bulunma
 
-GatewayforAI'ye katkıda bulunmak istemenize çok sevindik. Bu kılavuz hızlıca
+YapayGeçit'e katkıda bulunmak istemenize çok sevindik. Bu kılavuz hızlıca
 başlamanız içindir.
 
 ## Geliştirme ortamı
 
 ```bash
-git clone https://github.com/eruo005-dev/gatewayforai-tr.git
-cd gatewayforai-tr
+git clone https://github.com/eruo005-dev/yapaygecit.git
+cd yapaygecit
 npm install
 ```
 

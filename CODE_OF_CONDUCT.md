@@ -2,7 +2,7 @@
 
 ## Taahhüdümüz
 
-GatewayforAI'nin; deneyim düzeyi, geçmiş veya kimlik fark etmeksizin herkes için
+YapayGeçit'in; deneyim düzeyi, geçmiş veya kimlik fark etmeksizin herkes için
 davetkâr ve tacizden uzak bir proje olmasını istiyoruz. Bakımcılar ve katkıda
 bulunanlar iyi niyetle hareket etmeyi ve birbirlerine saygıyla davranmayı kabul eder.
 

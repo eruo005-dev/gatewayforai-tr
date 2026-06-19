@@ -1,16 +1,16 @@
-# GatewayforAI
+# YapayGeçit
 
 **Tek uç nokta. Sekiz sağlayıcı. Dahili yük devretme. — ücretsiz, açık kaynak, kendi sunucunuzda barındırabileceğiniz bir LLM ağ geçidi.**
 
 [![MIT Lisansı](https://img.shields.io/badge/lisans-MIT-blue.svg)](LICENSE)
-[![CI](https://github.com/eruo005-dev/gatewayforai-tr/actions/workflows/ci.yml/badge.svg)](https://github.com/eruo005-dev/gatewayforai-tr/actions/workflows/ci.yml)
+[![CI](https://github.com/eruo005-dev/yapaygecit/actions/workflows/ci.yml/badge.svg)](https://github.com/eruo005-dev/yapaygecit/actions/workflows/ci.yml)
 [![testler](https://img.shields.io/badge/testler-187%20ge%C3%A7iyor-brightgreen.svg)](#geliştirme)
 [![PR'ler memnuniyetle](https://img.shields.io/badge/PR-memnuniyetle%20kabul-brightgreen.svg)](CONTRIBUTING.md)
 [![Next.js ile yapıldı](https://img.shields.io/badge/yap%C4%B1ld%C4%B1-Next.js-black.svg)](https://nextjs.org)
 
 > 🇬🇧 English README: [gatewayforai-com](https://github.com/eruo005-dev/gatewayforai-com)
 
-GatewayforAI; sekiz farklı LLM sağlayıcısının önünde duran, hem **OpenAI** hem de
+YapayGeçit; sekiz farklı LLM sağlayıcısının önünde duran, hem **OpenAI** hem de
 **Anthropic** uyumlu **tek bir uç noktadır**. Mevcut SDK'nızı bu ağ geçidine
 yönlendirir, model olarak `"auto"` gönderirsiniz; ağ geçidi hız sınırlarında, 5xx
 hatalarında ve zaman aşımlarında yedek zincirini sırayla dener — yani bir
@@ -70,13 +70,13 @@ curl -X POST https://gatewayforai-pq8sxjetz-support-6002s-projects.vercel.app/ap
 
 ## Kendi Sunucunuza Kurun (tek tıkla)
 
-[![Vercel ile Dağıt](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Feruo005-dev%2Fgatewayforai-tr&env=MASTER_KEY,UPSTASH_REDIS_REST_URL,UPSTASH_REDIS_REST_TOKEN&envDescription=MASTER_KEY%2064%20onaltılık%20karakterdir%20(openssl%20rand%20-hex%2032)%3B%20Upstash%20bilgileri%20console.upstash.com%27dan&project-name=gatewayforai&repository-name=gatewayforai-tr)
+[![Vercel ile Dağıt](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Feruo005-dev%2Fyapaygecit&env=MASTER_KEY,UPSTASH_REDIS_REST_URL,UPSTASH_REDIS_REST_TOKEN&envDescription=MASTER_KEY%2064%20onaltılık%20karakterdir%20(openssl%20rand%20-hex%2032)%3B%20Upstash%20bilgileri%20console.upstash.com%27dan&project-name=gatewayforai&repository-name=yapaygecit)
 
 ### Elle kurulum
 
 ```bash
-git clone https://github.com/eruo005-dev/gatewayforai-tr.git
-cd gatewayforai-tr
+git clone https://github.com/eruo005-dev/yapaygecit.git
+cd yapaygecit
 npm install
 ```
 
