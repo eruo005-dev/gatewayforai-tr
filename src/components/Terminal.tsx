@@ -2,16 +2,17 @@
 
 import { useEffect, useRef, useState } from "react";
 
+// YapayGeçit demo — barındırılan çalışan gateway URL'i kullanılıyor
 const SCRIPT = [
   { cls: "c-dim", text: "$ " },
-  { cls: "c-cmd", text: "curl https://gatewayforai.com/v1/chat/completions \\\n" },
+  { cls: "c-cmd", text: "curl https://gatewayforai-pq8sxjetz-support-6002s-projects.vercel.app/v1/chat/completions \\\n" },
   { cls: "c-cmd", text: '    -H "Authorization: Bearer gw_live_x9K2…" \\\n' },
-  { cls: "c-cmd", text: '    -d \'{"model": "auto", "messages": [{"role": "user", "content": "hi"}]}\'\n\n' },
+  { cls: "c-cmd", text: '    -d \'{"model": "auto", "messages": [{"role": "user", "content": "merhaba"}]}\'\n\n' },
   { cls: "c-dim", text: "< HTTP/2 200\n" },
   { cls: "c-acc", text: "< x-gateway-provider: groq\n" },
   { cls: "c-acc", text: "< x-gateway-fallback-count: 1\n" },
   { cls: "c-dim", text: "< x-gateway-latency-ms: 312\n\n" },
-  { cls: "c-cmd", text: '{"choices": [{"message": {"content": "Hello! …"}}]}' },
+  { cls: "c-cmd", text: '{"choices": [{"message": {"content": "Merhaba! …"}}]}' },
 ];
 
 export default function Terminal() {

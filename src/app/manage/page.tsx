@@ -21,12 +21,12 @@ interface SubKeyView {
 
 const RPM_OPTIONS = [10, 30, 60, 120, 300, 600, 1000];
 const TPM_OPTIONS = [
-  { value: 0, label: "Off (no token limit)" },
-  { value: 10_000, label: "10k tokens / min" },
-  { value: 50_000, label: "50k tokens / min" },
-  { value: 100_000, label: "100k tokens / min" },
-  { value: 500_000, label: "500k tokens / min" },
-  { value: 1_000_000, label: "1M tokens / min" },
+  { value: 0, label: "Kapalı (token limiti yok)" },
+  { value: 10_000, label: "10k token / dak" },
+  { value: 50_000, label: "50k token / dak" },
+  { value: 100_000, label: "100k token / dak" },
+  { value: 500_000, label: "500k token / dak" },
+  { value: 1_000_000, label: "1M token / dak" },
 ];
 
 export default function Manage() {
@@ -37,7 +37,7 @@ export default function Manage() {
   const [rotatedKey, setRotatedKey] = useState("");
   const [busy, setBusy] = useState(false);
 
-  // Sub-keys panel state
+  // Alt anahtar paneli durumu
   const [subKeys, setSubKeys] = useState<SubKeyView[] | null>(null);
   const [newSubLabel, setNewSubLabel] = useState("");
   const [newSubRpm, setNewSubRpm] = useState(0);
@@ -55,7 +55,7 @@ export default function Manage() {
       ...(body ? { body: JSON.stringify(body) } : {}),
     });
     const json = await res.json();
-    if (!res.ok) throw new Error(json.error?.message ?? "Request failed.");
+    if (!res.ok) throw new Error(json.error?.message ?? "İstek başarısız.");
     return json;
   }
 
@@ -63,7 +63,7 @@ export default function Manage() {
     setBusy(true); setError(""); setNotice(""); setSubKeys(null); setNewSubKey("");
     try {
       setCfg(await call("GET"));
-      // Load sub-keys after config loads successfully
+      // Yapılandırma yüklendikten sonra alt anahtarları yükle
       const list = await call("GET", "/api/config/subkeys");
       setSubKeys(list);
     } catch (e) { setError((e as Error).message); }
@@ -78,27 +78,27 @@ export default function Manage() {
         fallbackChain: cfg!.fallbackChain,
         rateLimit: { rpm, ...(tpm && tpm > 0 ? { tpm } : {}) },
       });
-      setNotice("Saved.");
+      setNotice("Kaydedildi.");
     } catch (e) { setError((e as Error).message); }
     finally { setBusy(false); }
   }
 
   async function rotate() {
-    if (!confirm("Rotate key? The current key stops working immediately.")) return;
+    if (!confirm("Anahtarı döndür? Mevcut anahtar hemen çalışmayı durdurur.")) return;
     setBusy(true); setError("");
     try {
       const { gatewayKey } = await call("POST", "/api/config/rotate");
       setKey(gatewayKey);
       setRotatedKey(gatewayKey);
-      setNotice("New key generated — copy it now, it is shown once.");
+      setNotice("Yeni anahtar oluşturuldu — şimdi kopyalayın, yalnızca bir kez gösterilir.");
     } catch (e) { setError((e as Error).message); }
     finally { setBusy(false); }
   }
 
   async function destroy() {
-    if (!confirm("Delete this gateway config permanently?")) return;
+    if (!confirm("Bu geçit yapılandırmasını kalıcı olarak sil?")) return;
     setBusy(true); setError("");
-    try { await call("DELETE"); setCfg(null); setKey(""); setNotice("Config deleted."); setSubKeys(null); }
+    try { await call("DELETE"); setCfg(null); setKey(""); setNotice("Yapılandırma silindi."); setSubKeys(null); }
     catch (e) { setError((e as Error).message); }
     finally { setBusy(false); }
   }
@@ -123,7 +123,7 @@ export default function Manage() {
       const { gatewayKey } = await call("POST", "/api/config/subkeys", body);
       setNewSubKey(gatewayKey);
       setNewSubLabel(""); setNewSubRpm(0); setNewSubTpm(0);
-      // Refresh list
+      // Listeyi yenile
       const list = await call("GET", "/api/config/subkeys");
       setSubKeys(list);
     } catch (e) { setError((e as Error).message); }
@@ -131,7 +131,7 @@ export default function Manage() {
   }
 
   async function revokeSub(id: string, label: string) {
-    if (!confirm(`Revoke sub-key "${label}"? It will stop working immediately.`)) return;
+    if (!confirm(`"${label}" alt anahtarını iptal et? Hemen çalışmayı durdurur.`)) return;
     setSubBusy(true); setError("");
     try {
       await call("DELETE", "/api/config/subkeys", { id });
@@ -143,19 +143,19 @@ export default function Manage() {
 
   return (
     <main className="container" style={{ maxWidth: 780, padding: "48px 24px" }}>
-      <Link href="/" className="mono" style={{ color: "var(--muted)" }}>← gatewayforai</Link>
-      <h1 style={{ marginTop: 16 }}>Manage your gateway</h1>
+      <Link href="/" className="mono" style={{ color: "var(--muted)" }}>← yapaygecit</Link>
+      <h1 style={{ marginTop: 16 }}>Ağ geçidinizi yönetin</h1>
 
       <div className="panel">
         <div className="field">
-          <label>gw key</label>
+          <label>gw anahtarı</label>
           <input
             type="password"
             placeholder="gw_live_…"
             value={key}
             onChange={(e) => setKey(e.target.value)}
           />
-          <button className="btn" onClick={load} disabled={busy || !key.trim()}>Load</button>
+          <button className="btn" onClick={load} disabled={busy || !key.trim()}>Yükle</button>
         </div>
       </div>
 
@@ -163,7 +163,7 @@ export default function Manage() {
       {rotatedKey && (
         <div>
           <div className="keybox">{rotatedKey}</div>
-          <button className="btn" onClick={() => navigator.clipboard.writeText(rotatedKey)}>Copy key</button>
+          <button className="btn" onClick={() => navigator.clipboard.writeText(rotatedKey)}>Anahtarı kopyala</button>
         </div>
       )}
       {error && <p className="error-text">{error}</p>}
@@ -171,8 +171,8 @@ export default function Manage() {
       {cfg && (
         <>
           <div className="panel">
-            <h3>Providers</h3>
-            <p className="hint">Keys are masked. To change a key, delete and re-create the config (or PATCH via API).</p>
+            <h3>Sağlayıcılar</h3>
+            <p className="hint">Anahtarlar maskelenmiştir. Anahtarı değiştirmek için yapılandırmayı silip yeniden oluşturun (ya da API üzerinden PATCH gönderin).</p>
             {Object.entries(cfg.providers).map(([p, masked]) => (
               <div className="field" key={p}>
                 <label htmlFor={`masked-${p}`}>{p}</label>
@@ -182,13 +182,13 @@ export default function Manage() {
           </div>
 
           <div className="panel">
-            <h3>Fallback chain</h3>
+            <h3>Yedek zinciri</h3>
             {cfg.fallbackChain.map((e, i) => (
               <div className="chain-row" key={`${e.provider}-${i}`}>
                 <span className="order">{i + 1}</span>
                 <span>{e.provider}/</span>
                 <input
-                  aria-label={`${e.provider} model`}
+                  aria-label={`${e.provider} modeli`}
                   value={e.model}
                   onChange={(ev) =>
                     setCfg((c) => c && {
@@ -199,8 +199,8 @@ export default function Manage() {
                   }
                 />
                 <span className="arrows">
-                  <button onClick={() => move(i, -1)} aria-label="Move up">↑</button>
-                  <button onClick={() => move(i, 1)} aria-label="Move down">↓</button>
+                  <button onClick={() => move(i, -1)} aria-label="Yukarı taşı">↑</button>
+                  <button onClick={() => move(i, 1)} aria-label="Aşağı taşı">↓</button>
                 </span>
               </div>
             ))}
@@ -214,12 +214,12 @@ export default function Manage() {
                 }
               >
                 {RPM_OPTIONS.map((n) => (
-                  <option key={n} value={n}>{n} requests / min</option>
+                  <option key={n} value={n}>{n} istek / dak</option>
                 ))}
               </select>
             </div>
             <div className="field">
-              <label htmlFor="manage-tpm">TPM (tokens/min)</label>
+              <label htmlFor="manage-tpm">TPM (token/dak)</label>
               <select
                 id="manage-tpm"
                 value={cfg.rateLimit.tpm ?? 0}
@@ -237,35 +237,35 @@ export default function Manage() {
                 ))}
               </select>
             </div>
-            <button className="btn primary" onClick={save} disabled={busy}>Save changes</button>
+            <button className="btn primary" onClick={save} disabled={busy}>Değişiklikleri kaydet</button>
           </div>
 
-          {/* Sub-keys panel */}
+          {/* Alt anahtarlar paneli */}
           <div className="panel">
-            <h3>Sub-keys</h3>
+            <h3>Alt anahtarlar</h3>
             <p className="hint">
-              Sub-keys (<span className="mono">gw_sub_…</span>) route through your providers but have their own rate-limit buckets and can be revoked individually. They cannot read or modify your config.
+              Alt anahtarlar (<span className="mono">gw_sub_…</span>), sağlayıcılarınız üzerinden yönlendirilir; ancak kendi hız limiti kaplarına sahiptir ve bireysel olarak iptal edilebilir. Yapılandırmanızı okuyamaz veya değiştiremezler.
             </p>
 
             {subKeys && subKeys.length > 0 && (
               <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13, marginBottom: 16 }}>
                 <thead>
                   <tr style={{ color: "var(--muted)", textAlign: "left" }}>
-                    <th style={{ padding: "4px 8px 4px 0" }}>Label</th>
-                    <th style={{ padding: "4px 8px" }}>ID</th>
+                    <th style={{ padding: "4px 8px 4px 0" }}>Etiket</th>
+                    <th style={{ padding: "4px 8px" }}>Kimlik</th>
                     <th style={{ padding: "4px 8px" }}>RPM</th>
                     <th style={{ padding: "4px 8px" }}>TPM</th>
-                    <th style={{ padding: "4px 8px" }}>Created</th>
+                    <th style={{ padding: "4px 8px" }}>Oluşturulma</th>
                     <th style={{ padding: "4px 0 4px 8px" }}></th>
                   </tr>
                 </thead>
                 <tbody>
                   {subKeys.map((sk) => (
-                    <tr key={sk.id} style={{ borderTop: "1px solid var(--border)" }}>
+                    <tr key={sk.id} style={{ borderTop: "1px solid var(--line)" }}>
                       <td style={{ padding: "6px 8px 6px 0" }}>{sk.label}</td>
                       <td style={{ padding: "6px 8px", fontFamily: "var(--mono)", fontSize: 12 }}>{sk.id}</td>
-                      <td style={{ padding: "6px 8px" }}>{sk.rpm ?? "parent"}</td>
-                      <td style={{ padding: "6px 8px" }}>{sk.tpm != null ? (sk.tpm >= 1_000_000 ? `${sk.tpm / 1_000_000}M` : `${sk.tpm / 1000}k`) : "parent"}</td>
+                      <td style={{ padding: "6px 8px" }}>{sk.rpm ?? "üst"}</td>
+                      <td style={{ padding: "6px 8px" }}>{sk.tpm != null ? (sk.tpm >= 1_000_000 ? `${sk.tpm / 1_000_000}M` : `${sk.tpm / 1000}k`) : "üst"}</td>
                       <td style={{ padding: "6px 8px", color: "var(--muted)" }}>{sk.createdAt.slice(0, 10)}</td>
                       <td style={{ padding: "6px 0 6px 8px" }}>
                         <button
@@ -274,7 +274,7 @@ export default function Manage() {
                           disabled={subBusy}
                           onClick={() => revokeSub(sk.id, sk.label)}
                         >
-                          Revoke
+                          İptal et
                         </button>
                       </td>
                     </tr>
@@ -283,42 +283,42 @@ export default function Manage() {
               </table>
             )}
             {subKeys && subKeys.length === 0 && (
-              <p className="hint" style={{ marginBottom: 16 }}>No sub-keys yet.</p>
+              <p className="hint" style={{ marginBottom: 16 }}>Henüz alt anahtar yok.</p>
             )}
 
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "flex-end" }}>
               <div className="field" style={{ margin: 0, flex: "1 1 180px" }}>
-                <label htmlFor="sub-label">Label</label>
+                <label htmlFor="sub-label">Etiket</label>
                 <input
                   id="sub-label"
-                  placeholder="ci-bot, read-only, …"
+                  placeholder="ci-bot, salt-okuma, …"
                   value={newSubLabel}
                   maxLength={40}
                   onChange={(e) => setNewSubLabel(e.target.value)}
                 />
               </div>
               <div className="field" style={{ margin: 0, flex: "0 0 auto" }}>
-                <label htmlFor="sub-rpm">RPM override</label>
+                <label htmlFor="sub-rpm">RPM geçersiz kılma</label>
                 <select
                   id="sub-rpm"
                   value={newSubRpm}
                   onChange={(e) => setNewSubRpm(Number(e.target.value))}
                 >
-                  <option value={0}>Inherit parent</option>
+                  <option value={0}>Üst anahtardan devral</option>
                   {RPM_OPTIONS.map((n) => (
-                    <option key={n} value={n}>{n} req / min</option>
+                    <option key={n} value={n}>{n} istek / dak</option>
                   ))}
                 </select>
               </div>
               <div className="field" style={{ margin: 0, flex: "0 0 auto" }}>
-                <label htmlFor="sub-tpm">TPM override</label>
+                <label htmlFor="sub-tpm">TPM geçersiz kılma</label>
                 <select
                   id="sub-tpm"
                   value={newSubTpm}
                   onChange={(e) => setNewSubTpm(Number(e.target.value))}
                 >
                   {TPM_OPTIONS.map(({ value, label }) => (
-                    <option key={value} value={value}>{value === 0 ? "Inherit parent" : label}</option>
+                    <option key={value} value={value}>{value === 0 ? "Üst anahtardan devral" : label}</option>
                   ))}
                 </select>
               </div>
@@ -328,41 +328,41 @@ export default function Manage() {
                 disabled={subBusy || !newSubLabel.trim()}
                 style={{ flex: "0 0 auto" }}
               >
-                Create sub-key
+                Alt anahtar oluştur
               </button>
             </div>
 
             {newSubKey && (
               <div style={{ marginTop: 16 }}>
                 <p style={{ fontSize: 13, color: "var(--accent)", fontFamily: "var(--mono)" }}>
-                  New sub-key — copy it now, shown once:
+                  Yeni alt anahtar — şimdi kopyalayın, yalnızca bir kez gösterilir:
                 </p>
                 <div className="keybox">{newSubKey}</div>
-                <button className="btn" onClick={() => navigator.clipboard.writeText(newSubKey)}>Copy key</button>
+                <button className="btn" onClick={() => navigator.clipboard.writeText(newSubKey)}>Anahtarı kopyala</button>
               </div>
             )}
           </div>
 
           <div className="panel">
-            <h3>Usage — last 30 days</h3>
-            <p className="hint">Last 30 days · counters only, no request contents stored.</p>
+            <h3>Kullanım — son 30 gün</h3>
+            <p className="hint">Son 30 gün · yalnızca sayaçlar, istek içeriği saklanmaz.</p>
             <pre style={{ fontSize: 12.5, color: "var(--muted)", overflowX: "auto" }}>
-              {"date         requests  fallbacks  errors\n" +
+              {"tarih        istekler  yük-devretme  hatalar\n" +
                 cfg.usage
                   .map((d) =>
-                    `${d.date}   ${String(d.requests).padStart(8)}  ${String(d.fallbacks).padStart(9)}  ${String(d.errors).padStart(6)}`)
+                    `${d.date}   ${String(d.requests).padStart(8)}  ${String(d.fallbacks).padStart(12)}  ${String(d.errors).padStart(7)}`)
                   .join("\n")}
             </pre>
           </div>
 
           <div className="panel">
-            <h3>Danger zone</h3>
-            <p className="hint">Rotation invalidates the old key instantly. Deletion is permanent.</p>
+            <h3>Tehlikeli bölge</h3>
+            <p className="hint">Döndürme eski anahtarı anında geçersiz kılar. Silme kalıcıdır.</p>
             <button className="btn" onClick={rotate} disabled={busy} style={{ marginRight: 10 }}>
-              Rotate key
+              Anahtarı döndür
             </button>
             <button className="btn" onClick={destroy} disabled={busy} style={{ color: "var(--red)", borderColor: "var(--red)" }}>
-              Delete config
+              Yapılandırmayı sil
             </button>
           </div>
         </>

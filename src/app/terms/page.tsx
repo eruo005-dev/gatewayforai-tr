@@ -1,49 +1,51 @@
 import Link from "next/link";
 
-export const metadata = { title: "Terms — GatewayforAI" };
+export const metadata = { title: "Şartlar — YapayGeçit" };
 
 export default function Terms() {
   return (
     <main className="container" style={{ maxWidth: 720, padding: "48px 24px" }}>
-      <Link href="/" className="mono" style={{ color: "var(--muted)" }}>← gatewayforai</Link>
-      <h1 style={{ marginTop: 16 }}>Terms</h1>
-      <p style={{ color: "var(--muted)" }}>Plain English. No legalese.</p>
+      <Link href="/" className="mono" style={{ color: "var(--muted)" }}>← yapaygecit</Link>
+      <h1 style={{ marginTop: 16 }}>Kullanım Şartları</h1>
+      <p style={{ color: "var(--muted)" }}>Anlaşılır dil. Hukuki jargon yok.</p>
 
-      <h2 style={{ fontSize: 20 }}>The service</h2>
+      <h2 style={{ fontSize: 20 }}>Hizmet</h2>
       <p style={{ color: "var(--muted)" }}>
-        GatewayforAI is an OpenAI-compatible gateway that routes LLM requests to providers
-        using API keys you supply. It is provided &quot;as is&quot;, currently free, and in beta.
+        YapayGeçit, sağladığınız API anahtarlarıyla LLM isteklerini sağlayıcılara yönlendiren
+        OpenAI uyumlu bir ağ geçididir. &quot;Olduğu gibi&quot; sunulmakta olup şu anda ücretsiz
+        ve beta aşamasındadır.
       </p>
 
-      <h2 style={{ fontSize: 20 }}>Your responsibilities</h2>
+      <h2 style={{ fontSize: 20 }}>Sorumluluklarınız</h2>
       <p style={{ color: "var(--muted)" }}>
-        You own your provider accounts, their billing, and their rate limits. You are
-        responsible for the content of requests sent through your gateway and for complying
-        with each provider&apos;s terms of service and applicable law.
+        Sağlayıcı hesaplarınızın, faturalandırmanızın ve hız limitlerinin sorumluluğu size aittir.
+        Ağ geçidiniz üzerinden gönderilen isteklerin içeriğinden ve her sağlayıcının kullanım
+        şartlarına ile yürürlükteki mevzuata uygunluktan siz sorumlusunuz.
       </p>
 
-      <h2 style={{ fontSize: 20 }}>Our commitments and limits</h2>
+      <h2 style={{ fontSize: 20 }}>Taahhütlerimiz ve sınırlılıklarımız</h2>
       <p style={{ color: "var(--muted)" }}>
-        We do not store your prompts or responses. We may rate-limit or disable gateways
-        that abuse the service. No warranty or uptime guarantee is provided. To the maximum
-        extent permitted by law, our liability is limited to zero — this is a free service.
+        İstemlerinizi veya yanıtlarınızı saklamıyoruz. Hizmeti kötüye kullanan ağ geçitlerini
+        hız sınırlayabilir veya devre dışı bırakabiliriz. Herhangi bir garanti veya çalışma
+        süresi güvencesi verilmez. Yasanın izin verdiği azami ölçüde sorumluluğumuz sıfırla
+        sınırlıdır — bu ücretsiz bir hizmettir.
       </p>
 
-      <h2 style={{ fontSize: 20 }}>Changes</h2>
+      <h2 style={{ fontSize: 20 }}>Değişiklikler</h2>
       <p style={{ color: "var(--muted)" }}>
-        We may update these terms. Material changes will be announced on this page.
+        Bu şartları güncelleyebiliriz. Önemli değişiklikler bu sayfada duyurulacaktır.
       </p>
 
-      <h2 style={{ fontSize: 20 }}>Contact</h2>
+      <h2 style={{ fontSize: 20 }}>İletişim</h2>
       <p style={{ color: "var(--muted)" }}>
-        Questions and issues via GitHub:{" "}
+        Sorular ve sorunlar için GitHub:{" "}
         <a
-          href="https://github.com/eruo005-dev/gatewayforai-com/issues"
+          href="https://github.com/eruo005-dev/yapaygecit/issues"
           style={{ color: "var(--accent)" }}
         >
-          github.com/eruo005-dev/gatewayforai-com/issues
+          github.com/eruo005-dev/yapaygecit/issues
         </a>
-        . Operated by an independent developer.
+        . Bağımsız bir geliştirici tarafından işletilmektedir.
       </p>
     </main>
   );

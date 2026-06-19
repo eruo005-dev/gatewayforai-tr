@@ -3,43 +3,43 @@ import RouteDiagram from "@/components/RouteDiagram";
 import Terminal from "@/components/Terminal";
 
 const FEATURES = [
-  ["[~>]", "Automatic fallback", "A provider returns 429 or 500? The request reroutes to the next provider in your chain mid-flight. Your request automatically retries the next provider in your chain."],
-  ["[##]", "Rate limiting", "Per-key sliding-window limits you control. Protect your budget from runaway loops and abusive clients."],
-  ["[8x]", "Eight providers", "OpenAI, Anthropic, Gemini, Groq, Mistral, Together, DeepSeek, OpenRouter — one endpoint, one key."],
-  ["[->]", "Drop-in compatible", "OpenAI SDK and Anthropic SDK compatible. Change the baseURL and the key. That is the whole migration."],
-  ["[:|]", "Zero retention", "Your prompts and responses pass through and are gone. We store encrypted keys and counters — never content."],
-  ["[no]", "No signup", "No account, no email, no sales call. Paste keys, get a gateway key, ship."],
+  ["[~>]", "Otomatik yük devretme", "Bir sağlayıcı 429 ya da 500 döndürdü mü? İstek, zincirinizdeki bir sonraki sağlayıcıya anında yönlendirilir. İstek otomatik olarak yeniden denenir."],
+  ["[##]", "Hız sınırlama", "Sizin belirlediğiniz, anahtar başına kayan pencere limitleri. Dizine giren döngülerden ve kötüye kullanımdan bütçenizi koruyun."],
+  ["[8x]", "Sekiz sağlayıcı", "OpenAI, Anthropic, Gemini, Groq, Mistral, Together, DeepSeek, OpenRouter — tek uç nokta, tek anahtar."],
+  ["[->]", "Doğrudan uyumlu", "OpenAI SDK ve Anthropic SDK ile uyumlu. baseURL ve anahtarı değiştirin. Geçiş bu kadar."],
+  ["[:|]", "Sıfır veri saklama", "İstemleriniz ve yanıtlarınız geçit üzerinden akar ve gider. Şifreli anahtarlar ile sayaçlar saklanır — içerik asla."],
+  ["[no]", "Kayıt gerekmez", "Hesap yok, e-posta yok, satış görüşmesi yok. Anahtarları yapıştır, geçit anahtarını al, gönderiye hazır."],
 ] as const;
 
 const FAQ = [
-  ["Is my OpenAI/Anthropic key safe?", "Keys are encrypted with AES-256-GCM before they touch storage and are only decrypted in-memory to call the provider you chose. They are never logged, never shown again, and you can rotate or delete your config at any time."],
-  ["Do you store my prompts?", "No. Requests and responses stream through the gateway and are not persisted. We keep aggregate counters (request counts per day) so you can see usage — never content."],
-  ["What happens when a provider goes down?", "If your model is \"auto\", the gateway retries the next provider in your fallback chain on 429s, 5xx errors and timeouts — up to 3 hops. You get a x-gateway-fallback-count header telling you it happened."],
-  ["Does streaming work?", "Yes. SSE streaming passes straight through, including for Anthropic models (translated to OpenAI chunk format on the fly)."],
-  ["What does it cost?", "The gateway is free. You pay your providers directly with your own keys — we never touch your billing."],
-  ["I lost my gateway key.", "Keys cannot be recovered (we only store a hash). Create a new config at /start — it takes 30 seconds."],
-  ["What happens if someone steals my gateway key?", "They can make requests through your configured providers (spending your provider credits) until you act — they can never read your raw provider keys, which are encrypted and never returned by any endpoint. Rotate or delete the config at /manage the moment you suspect a leak."],
-  ["Will it stay free?", "The gateway is open source (MIT) and the hosted instance is free. BYOK keeps our operating costs near zero, so there is nothing to bill. Self-host it and it is free in every sense."],
-  ["Does fallback work mid-stream?", "Fallback triggers on errors and timeouts before the first token — a provider that accepts the request but never produces output (a stream that dies at birth) fails over to the next provider automatically. Once output starts, the stream is committed and passes through; a connection that dies mid-stream is not retried (yet)."],
-  ["Who runs this — and why is it free?", "GatewayforAI is built and operated by an independent developer — no VC, no acquisition exit to worry about. It stays free during beta because BYOK keeps our costs near zero: you bring the provider keys, we only route requests. The entire codebase is open source on GitHub, and /api/health is public if you want to wire up your own uptime monitoring."],
-  ["Is it really free?", "Yes. The gateway is open source (MIT) and the hosted instance is free — you bring your own provider keys (BYOK), so there's nothing for us to bill. Self-host it and it's free in every sense: your infrastructure, your keys, your data."],
-  ["Can I self-host it?", "Absolutely — that's the point. One-click deploy to Vercel plus a free Upstash Redis database and you have your own private gateway. The hosted instance runs the exact same open-source code. See the README on GitHub for the deploy button and setup."],
+  ["OpenAI/Anthropic anahtarım güvende mi?", "Anahtarlar, depoya dokunmadan önce AES-256-GCM ile şifrelenir; yalnızca seçtiğiniz sağlayıcıyı çağırmak için bellekte çözülür. Hiçbir zaman günlüğe kaydedilmez, bir daha gösterilmez ve yapılandırmanızı istediğiniz zaman döndürebilir ya da silebilirsiniz."],
+  ["İstemlerimi saklıyor musunuz?", "Hayır. İstekler ve yanıtlar ağ geçidinden akarak geçer, kalıcı olarak depolanmaz. Yalnızca kullanımınızı görebilmeniz için toplam sayaçlar (günlük istek sayıları) tutulur — içerik asla."],
+  ["Bir sağlayıcı çöktüğünde ne olur?", "Model \"auto\" ise ağ geçidi, 429, 5xx hataları ve zaman aşımlarında yedek zincirinizdeki sonraki sağlayıcıyı — en fazla 3 atlama — yeniden dener. Bunun gerçekleştiğini bildiren bir x-gateway-fallback-count başlığı alırsınız."],
+  ["Akış (streaming) çalışıyor mu?", "Evet. SSE akışı doğrudan iletilir; Anthropic modelleri için de geçerlidir (anında OpenAI parça biçimine çevrilir)."],
+  ["Maliyeti ne kadar?", "Ağ geçidi ücretsizdir. Sağlayıcılara kendi anahtarlarınızla doğrudan ödeme yaparsınız — faturalandırmanıza hiç dokunmayız."],
+  ["Geçit anahtarımı kaybettim.", "Anahtarlar kurtarılamaz (yalnızca karma değeri saklanır). /start adresinde 30 saniyede yeni bir yapılandırma oluşturun."],
+  ["Geçit anahtarım çalınırsa ne olur?", "Siz harekete geçene kadar yapılandırılmış sağlayıcılarınız üzerinden istek yapabilirler (sağlayıcı kredinizi harcarlar) — ham sağlayıcı anahtarlarınızı asla okuyamazlar; bu anahtarlar şifrelidir ve hiçbir uç nokta tarafından döndürülmez. Bir sızıntıdan şüphelendiğiniz anda /manage adresinden yapılandırmayı döndürün ya da silin."],
+  ["Ücretsiz kalacak mı?", "Ağ geçidi açık kaynak (MIT) ve barındırılan örnek ücretsiz. BYOK işletme maliyetlerimizi sıfıra yakın tutar, dolayısıyla faturalandıracak bir şey yok. Kendi sunucunuzda çalıştırın, her anlamda ücretsizdir."],
+  ["Akış sırasında yük devretme çalışıyor mu?", "Yük devretme, ilk token öncesindeki hatalar ve zaman aşımlarında tetiklenir — isteği kabul eden ama hiç çıktı üretmeyen bir sağlayıcı (kaynakta ölen bir akış) otomatik olarak bir sonraki sağlayıcıya devredilir. Çıktı başladığında akış taahhüt edilir ve iletilir; ortasında ölen bir akış henüz yeniden denenmez."],
+  ["Bunu kim işletiyor — neden ücretsiz?", "YapayGeçit bağımsız bir geliştirici tarafından inşa edilip işletilmektedir — VC yok, satın alma kaygısı yok. Beta sürecinde ücretsiz kalıyor çünkü BYOK maliyetlerimizi sıfıra yakın tutar: sağlayıcı anahtarlarını siz getirirsiniz, biz yalnızca yönlendiririz. Tüm kaynak kodu GitHub'da açık kaynak olarak mevcuttur; kendi uptime izlemenizi kurmak isterseniz /api/health herkese açıktır."],
+  ["Gerçekten ücretsiz mi?", "Evet. Ağ geçidi açık kaynak (MIT) ve barındırılan örnek ücretsizdir — kendi sağlayıcı anahtarlarınızı getirirsiniz (BYOK), dolayısıyla size faturalandıracak bir şey yoktur. Kendi sunucunuzda çalıştırın, her anlamda ücretsizdir: kendi altyapınız, kendi anahtarlarınız, kendi verileriniz."],
+  ["Kendi sunucumda çalıştırabilir miyim?", "Kesinlikle — zaten amaç bu. Vercel'e tek tıkla dağıtım ve ücretsiz bir Upstash Redis veritabanıyla kendi özel ağ geçidinize sahip olursunuz. Barındırılan örnek de tam olarak aynı açık kaynak kodu çalıştırır. Dağıtım butonu ve kurulum için GitHub'daki README'ye bakın."],
 ] as const;
 
 export default function Home() {
   return (
     <>
-      <a href="#main" className="skip-link">Skip to content</a>
+      <a href="#main" className="skip-link">İçeriğe geç</a>
       <div className="container">
         <nav className="nav">
-          <Link href="/" className="logo">gateway<span>for</span>ai</Link>
+          <Link href="/" className="logo">yapay<span>geçit</span></Link>
           <div className="links">
-            <a href="#features">Features</a>
-            <a href="#how">How it works</a>
-            <a href="#faq">FAQ</a>
-            <a href="https://github.com/eruo005-dev/gatewayforai-com" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <Link href="/manage">Manage</Link>
-            <Link href="/start" style={{ color: "var(--accent)" }}>Get started →</Link>
+            <a href="#features">Özellikler</a>
+            <a href="#how">Nasıl çalışır</a>
+            <a href="#faq">SSS</a>
+            <a href="https://github.com/eruo005-dev/yapaygecit" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <Link href="/manage">Yönet</Link>
+            <Link href="/start" style={{ color: "var(--accent)" }}>Başla →</Link>
           </div>
         </nav>
       </div>
@@ -48,27 +48,27 @@ export default function Home() {
       <div className="container">
         <section className="hero">
           <a
-            href="https://github.com/eruo005-dev/gatewayforai-com"
+            href="https://github.com/eruo005-dev/yapaygecit"
             className="oss-badge"
             target="_blank"
             rel="noopener noreferrer"
           >
-            ★ Free &amp; open source · MIT licensed
+            ★ Ücretsiz &amp; açık kaynak · MIT lisanslı
           </a>
-          <h1>One endpoint.<br />Eight providers.<br /><em>Failover built in.</em></h1>
+          <h1>Tek uç nokta.<br />Sekiz sağlayıcı.<br /><em>Dahili yük devretme.</em></h1>
           <p className="sub">
-            An OpenAI-compatible LLM gateway with automatic fallback routing and
-            rate limiting. Bring your own keys. No signup, no markup, no stored prompts.
+            Otomatik yedek yönlendirme ve hız sınırlama özelliklerine sahip OpenAI uyumlu
+            LLM ağ geçidi. Kendi anahtarlarını getir. Kayıt yok, fiyat farkı yok, istem saklaması yok.
           </p>
           <div className="cta-row">
-            <Link href="/start" className="btn primary">Create your gateway — 30s</Link>
-            <a href="#how" className="btn">See how it works</a>
+            <Link href="/start" className="btn primary">Ağ geçidini oluştur — 30sn</Link>
+            <a href="#how" className="btn">Nasıl çalışır</a>
             <a
-              href="https://github.com/eruo005-dev/gatewayforai-com"
+              href="https://github.com/eruo005-dev/yapaygecit"
               className="btn"
               target="_blank"
               rel="noopener noreferrer"
-            >Star on GitHub →</a>
+            >{"GitHub'da yıldız ver →"}</a>
           </div>
           <RouteDiagram />
         </section>
@@ -76,18 +76,18 @@ export default function Home() {
 
       <section className="section" id="demo">
         <div className="container">
-          <span className="kicker">live behavior</span>
-          <h2>Watch a failover happen</h2>
-          <p className="lead">OpenAI rate-limited this request. Nobody noticed.</p>
+          <span className="kicker">canlı davranış</span>
+          <h2>Yük devretmeyi izleyin</h2>
+          <p className="lead">OpenAI bu isteği hız sınırıyla kesti. Kimse fark etmedi.</p>
           <Terminal />
         </div>
       </section>
 
       <section className="section" id="features">
         <div className="container">
-          <span className="kicker">features</span>
-          <h2>Infrastructure your LLM calls deserve</h2>
-          <p className="lead">Everything between your app and the model APIs, handled.</p>
+          <span className="kicker">özellikler</span>
+          <h2>LLM çağrılarınızın hak ettiği altyapı</h2>
+          <p className="lead">Uygulamanız ile model API'leri arasındaki her şey, halloldu.</p>
           <div className="grid">
             {FEATURES.map(([ico, title, body]) => (
               <div className="card" key={title}>
@@ -102,9 +102,9 @@ export default function Home() {
 
       <section className="section">
         <div className="container">
-          <span className="kicker">providers</span>
-          <h2>Route across all of them</h2>
-          <p className="lead">Mix any providers you have keys for. Order them however you like.</p>
+          <span className="kicker">sağlayıcılar</span>
+          <h2>Hepsine yönlendirin</h2>
+          <p className="lead">Anahtarınız olan sağlayıcıları istediğiniz sırayla karıştırın.</p>
           <div className="providers">
             {["OpenAI", "Anthropic", "Google Gemini", "Groq", "Mistral", "Together", "DeepSeek", "OpenRouter"].map((p) => (
               <span key={p}>{p}</span>
@@ -115,68 +115,69 @@ export default function Home() {
 
       <section className="section" id="opensource">
         <div className="container">
-          <span className="kicker">open source</span>
-          <h2>Free forever, yours to run</h2>
-          <p className="lead">The code is public, the hosted instance is free, and you can run your own. Pick whichever works for you.</p>
+          <span className="kicker">açık kaynak</span>
+          <h2>Sonsuza dek ücretsiz, sizin çalıştırmanız için</h2>
+          <p className="lead">Kod herkese açık, barındırılan örnek ücretsiz ve kendiniz çalıştırabilirsiniz. Size uyanı seçin.</p>
           <div className="grid">
             <div className="card">
               <span className="ico">[MIT]</span>
-              <h3>MIT licensed</h3>
-              <p>Use it, fork it, host it, build a business on it. No strings.</p>
+              <h3>MIT lisanslı</h3>
+              <p>Kullanın, fork edin, barındırın, üzerine iş kurun. Kısıtlama yok.</p>
             </div>
             <div className="card">
               <span className="ico">[^v]</span>
-              <h3>Self-host in one click</h3>
-              <p>Deploy your own instance to Vercel with the button in the README. Bring your own Upstash Redis (free tier). Your keys, your infra.</p>
+              <h3>Tek tıkla kendi sunucunuzda</h3>
+              <p>{"README'deki butonla Vercel'e kendi örneğinizi dağıtın. Ücretsiz Upstash Redis ile. Kendi anahtarlarınız, kendi altyapınız."}</p>
             </div>
             <div className="card">
               <span className="ico">[**]</span>
-              <h3>Or use the free hosted instance</h3>
-              <p>No signup, BYOK, nothing to pay us. The public instance is the same code you see on GitHub.</p>
+              <h3>Ya da ücretsiz barındırılan örneği kullanın</h3>
+              <p>{"Kayıt yok, BYOK, bize ödeme yok. Genel örnek, GitHub'da gördüğünüz kodun aynısını çalıştırır."}</p>
             </div>
           </div>
           <div className="cta-row" style={{ marginTop: 40 }}>
             <a
-              href="https://github.com/eruo005-dev/gatewayforai-com"
+              href="https://github.com/eruo005-dev/yapaygecit"
               className="btn primary"
               target="_blank"
               rel="noopener noreferrer"
-            >View source on GitHub →</a>
+            >{"GitHub'da kaynağı görüntüle →"}</a>
             <a
-              href="https://github.com/eruo005-dev/gatewayforai-com#readme"
+              href="https://github.com/eruo005-dev/yapaygecit#readme"
               className="btn"
               target="_blank"
               rel="noopener noreferrer"
-            >Read the docs →</a>
+            >{"Belgeleri oku →"}</a>
           </div>
         </div>
       </section>
 
       <section className="section" id="how">
         <div className="container">
-          <span className="kicker">how it works</span>
-          <h2>Shipping in three steps</h2>
-          <p className="lead">No account. The gateway key is the account.</p>
+          <span className="kicker">nasıl çalışır</span>
+          <h2>Üç adımda hazır</h2>
+          <p className="lead">Hesap gerekmez. Geçit anahtarı, hesabın kendisidir.</p>
           <div className="steps">
             <div className="step">
-              <h3>Paste your provider keys</h3>
+              <h3>Sağlayıcı anahtarlarınızı yapıştırın</h3>
               <p style={{ color: "var(--muted)", fontSize: 14.5 }}>
-                Any subset of the 8 providers. Each key is validated live, encrypted
-                with AES-256-GCM, and never shown again.
+                Sekiz sağlayıcıdan herhangi bir alt küme. Her anahtar canlı olarak doğrulanır,
+                AES-256-GCM ile şifrelenir ve bir daha gösterilmez.
               </p>
             </div>
             <div className="step">
-              <h3>Order your fallback chain</h3>
+              <h3>Yedek zinciri sıralayın</h3>
               <p style={{ color: "var(--muted)", fontSize: 14.5 }}>
-                Decide who answers first and who catches the failure. Set your
-                rate limit. Get one gw_live_ key.
+                Kimin önce yanıt vereceğini ve kimin arızayı yakalayacağını belirleyin.
+                Hız limitini ayarlayın. Tek bir gw_live_ anahtarı alın.
               </p>
             </div>
             <div className="step">
-              <h3>Change two lines of code</h3>
+              <h3>İki satır kod değiştirin</h3>
               <p style={{ color: "var(--muted)", fontSize: 14.5 }}>
-                Point baseURL at gatewayforai.com/v1, use your gateway key, set
-                model to &quot;auto&quot;. Done.
+                {/* Türkçe örnek; barındırılan TR örneği henüz ayrıca dağıtılmadığından mevcut çalışan URL kullanılıyor */}
+                baseURL&apos;yi https://gatewayforai-pq8sxjetz-support-6002s-projects.vercel.app/v1 olarak ayarlayın,
+                geçit anahtarınızı kullanın, modeli &quot;auto&quot; olarak belirleyin. Bitti.
               </p>
             </div>
           </div>
@@ -185,9 +186,9 @@ export default function Home() {
 
       <section className="section" id="faq">
         <div className="container">
-          <span className="kicker">faq</span>
-          <h2>Fair questions</h2>
-          <p className="lead">The things you should ask anyone proxying your API keys.</p>
+          <span className="kicker">sss</span>
+          <h2>Yerinde sorular</h2>
+          <p className="lead">API anahtarlarınızı proxy eden herkese sormanız gereken şeyler.</p>
           <div className="faq">
             {FAQ.map(([q, a]) => (
               <details key={q}>
@@ -202,9 +203,9 @@ export default function Home() {
 
       <footer>
         <div className="container">
-          <span className="mono">gateway<span style={{ color: "var(--accent)" }}>for</span>ai © 2026</span>
+          <span className="mono">yapay<span style={{ color: "var(--accent)" }}>geçit</span> © 2026</span>
           <span>
-            <Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link> · <a href="https://github.com/eruo005-dev/gatewayforai-com" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://github.com/eruo005-dev/gatewayforai-com/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a> · <Link href="/api/health">Status</Link> · <Link href="/start">Get started</Link> · <Link href="/manage">Manage</Link>
+            <Link href="/privacy">Gizlilik</Link> · <Link href="/terms">Şartlar</Link> · <a href="https://github.com/eruo005-dev/yapaygecit" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://github.com/eruo005-dev/yapaygecit/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT Lisansı</a> · <Link href="/api/health">Durum</Link> · <Link href="/start">Başla</Link> · <Link href="/manage">Yönet</Link>
           </span>
         </div>
       </footer>

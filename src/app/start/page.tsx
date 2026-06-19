@@ -21,7 +21,7 @@ export default function Start() {
   const [valid, setValid] = useState<Record<string, Validity>>({});
   const [chain, setChain] = useState<Array<{ provider: string; model: string }>>([]);
   const [rpm, setRpm] = useState(60);
-  const [tpm, setTpm] = useState(0); // 0 = off
+  const [tpm, setTpm] = useState(0); // 0 = kapalı
   const [gatewayKey, setGatewayKey] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -80,7 +80,7 @@ export default function Start() {
         body: JSON.stringify({ providers, fallbackChain: chain, rateLimit: { rpm, ...(tpm > 0 && { tpm }) } }),
       });
       const json = await res.json();
-      if (!res.ok) throw new Error(json.error?.message ?? "Something went wrong.");
+      if (!res.ok) throw new Error(json.error?.message ?? "Bir şeyler ters gitti.");
       setGatewayKey(json.gatewayKey);
     } catch (e) {
       setError((e as Error).message);
@@ -89,42 +89,47 @@ export default function Start() {
     }
   }
 
+  // TR örneği: barındırılan TR örneği henüz ayrıca dağıtılmadığından çalışan mevcut URL kullanılıyor
+  const HOSTED_URL = "https://gatewayforai-pq8sxjetz-support-6002s-projects.vercel.app/v1";
+
   const snippet = (key: string) => ({
     js: `import OpenAI from "openai";
 
+// YapayGeçit — baseURL'i ağ geçidine yönlendir
 const client = new OpenAI({
-  baseURL: "https://gatewayforai.com/v1",
+  baseURL: "${HOSTED_URL}",
   apiKey: "${key}",
 });
 
 const res = await client.chat.completions.create({
   model: "auto",
-  messages: [{ role: "user", content: "Hello" }],
+  messages: [{ role: "user", content: "Merhaba" }],
 });`,
     py: `from openai import OpenAI
 
-client = OpenAI(base_url="https://gatewayforai.com/v1", api_key="${key}")
+# YapayGeçit — baseURL'i ağ geçidine yönlendir
+client = OpenAI(base_url="${HOSTED_URL}", api_key="${key}")
 res = client.chat.completions.create(
     model="auto",
-    messages=[{"role": "user", "content": "Hello"}],
+    messages=[{"role": "user", "content": "Merhaba"}],
 )`,
-    curl: `curl https://gatewayforai.com/v1/chat/completions \\
+    curl: `curl ${HOSTED_URL}/chat/completions \\
   -H "Authorization: Bearer ${key}" \\
   -H "Content-Type: application/json" \\
-  -d '{"model": "auto", "messages": [{"role": "user", "content": "Hello"}]}'`,
+  -d '{"model": "auto", "messages": [{"role": "user", "content": "Merhaba"}]}'`,
   });
 
   if (gatewayKey) {
     const s = snippet(gatewayKey);
     return (
       <main className="container" style={{ maxWidth: 780, padding: "48px 24px" }}>
-        <h1>Your gateway is live.</h1>
+        <h1>Ağ geçidiniz hazır.</h1>
         <div className="panel">
-          <h3>Gateway key — shown once, never again</h3>
-          <p className="hint">We store only a hash. Copy it now.</p>
+          <h3>Geçit anahtarı — bir kez gösterilir, bir daha gösterilmez</h3>
+          <p className="hint">Yalnızca karma değeri saklanır. Şimdi kopyalayın.</p>
           <div className="keybox">{gatewayKey}</div>
           <button className="btn primary" onClick={() => navigator.clipboard.writeText(gatewayKey)}>
-            Copy key
+            Anahtarı kopyala
           </button>
         </div>
         {([["JavaScript", s.js], ["Python", s.py], ["curl", s.curl]] as const).map(([label, code]) => (
@@ -134,7 +139,8 @@ res = client.chat.completions.create(
           </div>
         ))}
         <p style={{ color: "var(--muted)" }}>
-          Manage this config any time at <Link href="/manage" style={{ color: "var(--accent)" }}>/manage</Link> using your key.
+          Bu yapılandırmayı istediğiniz zaman anahtarınızla{" "}
+          <Link href="/manage" style={{ color: "var(--accent)" }}>/manage</Link> adresinden yönetin.
         </p>
       </main>
     );
@@ -142,22 +148,22 @@ res = client.chat.completions.create(
 
   return (
     <main className="container" style={{ maxWidth: 780, padding: "48px 24px" }}>
-      <Link href="/" className="mono" style={{ color: "var(--muted)" }}>← gatewayforai</Link>
-      <h1 style={{ marginTop: 16 }}>Create your gateway</h1>
+      <Link href="/" className="mono" style={{ color: "var(--muted)" }}>← yapaygecit</Link>
+      <h1 style={{ marginTop: 16 }}>Ağ geçidini oluştur</h1>
       <p style={{ color: "var(--muted)", marginBottom: 32 }}>
-        Three steps, ~30 seconds. Keys are encrypted with AES-256-GCM and never shown again.
+        Üç adım, yaklaşık 30 saniye. Anahtarlar AES-256-GCM ile şifrelenir ve bir daha gösterilmez.
       </p>
 
       <div className="panel">
-        <h3>1 · Provider keys</h3>
-        <p className="hint">Paste any subset. Keys validate live against the provider.</p>
+        <h3>1 · Sağlayıcı anahtarları</h3>
+        <p className="hint">Herhangi bir alt küme yapıştırın. Anahtarlar sağlayıcı üzerinden canlı doğrulanır.</p>
         {PROVIDERS.map((p) => (
           <div className="field" key={p.id}>
             <label htmlFor={`key-${p.id}`}>{p.label}</label>
             <input
               id={`key-${p.id}`}
               type="password"
-              placeholder={`${p.label} API key (optional)`}
+              placeholder={`${p.label} API anahtarı (isteğe bağlı)`}
               value={keys[p.id] ?? ""}
               onChange={(e) => setKey(p.id, e.target.value)}
               onBlur={() => validate(p.id)}
@@ -170,57 +176,57 @@ res = client.chat.completions.create(
       </div>
 
       <div className="panel">
-        <h3>2 · Fallback chain</h3>
+        <h3>2 · Yedek zinciri</h3>
         <p className="hint">
-          Order decides who answers first when model is &quot;auto&quot;. Edit model names freely.
+          Sıra, model &quot;auto&quot; olduğunda kimin önce yanıt vereceğini belirler. Model adlarını serbestçe düzenleyin.
         </p>
-        {chain.length === 0 && <p className="hint">Add a provider key above to build your chain.</p>}
+        {chain.length === 0 && <p className="hint">Zincirinizi oluşturmak için yukarıya bir sağlayıcı anahtarı ekleyin.</p>}
         {chain.map((e, i) => (
           <div className="chain-row" key={e.provider}>
             <span className="order">{i + 1}</span>
             <span>{e.provider}/</span>
             <input
-              aria-label={`${e.provider} model`}
+              aria-label={`${e.provider} modeli`}
               value={e.model}
               onChange={(ev) =>
                 setChain((c) => c.map((x, j) => (j === i ? { ...x, model: ev.target.value } : x)))
               }
             />
             <span className="arrows">
-              <button onClick={() => move(i, -1)} aria-label="Move up">↑</button>
-              <button onClick={() => move(i, 1)} aria-label="Move down">↓</button>
+              <button onClick={() => move(i, -1)} aria-label="Yukarı taşı">↑</button>
+              <button onClick={() => move(i, 1)} aria-label="Aşağı taşı">↓</button>
             </span>
           </div>
         ))}
       </div>
 
       <div className="panel">
-        <h3>3 · Rate limit</h3>
-        <p className="hint">Requests per minute allowed through your gateway key.</p>
+        <h3>3 · Hız sınırı</h3>
+        <p className="hint">Geçit anahtarınız üzerinden dakikada izin verilen istek sayısı.</p>
         <div className="field">
           <label htmlFor="rpm">RPM</label>
           <select id="rpm" value={rpm} onChange={(e) => setRpm(Number(e.target.value))}>
             {[10, 30, 60, 120, 300, 600, 1000].map((n) => (
-              <option key={n} value={n}>{n} requests / min</option>
+              <option key={n} value={n}>{n} istek / dak</option>
             ))}
           </select>
         </div>
         <div className="field">
-          <label htmlFor="tpm">TPM (tokens/min)</label>
+          <label htmlFor="tpm">TPM (token/dak)</label>
           <select id="tpm" value={tpm} onChange={(e) => setTpm(Number(e.target.value))}>
-            <option value={0}>Off (no token limit)</option>
-            <option value={10_000}>10k tokens / min</option>
-            <option value={50_000}>50k tokens / min</option>
-            <option value={100_000}>100k tokens / min</option>
-            <option value={500_000}>500k tokens / min</option>
-            <option value={1_000_000}>1M tokens / min</option>
+            <option value={0}>Kapalı (token limiti yok)</option>
+            <option value={10_000}>10k token / dak</option>
+            <option value={50_000}>50k token / dak</option>
+            <option value={100_000}>100k token / dak</option>
+            <option value={500_000}>500k token / dak</option>
+            <option value={1_000_000}>1M token / dak</option>
           </select>
         </div>
       </div>
 
       {error && <p className="error-text">{error}</p>}
       <button className="btn primary" disabled={busy || chain.length === 0} onClick={create}>
-        {busy ? "Creating…" : "Create gateway →"}
+        {busy ? "Oluşturuluyor…" : "Ağ geçidini oluştur →"}
       </button>
     </main>
   );

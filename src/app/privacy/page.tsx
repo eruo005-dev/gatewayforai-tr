@@ -1,44 +1,46 @@
 import Link from "next/link";
 
-export const metadata = { title: "Privacy — GatewayforAI" };
+export const metadata = { title: "Gizlilik — YapayGeçit" };
 
 export default function Privacy() {
   return (
     <main className="container" style={{ maxWidth: 720, padding: "48px 24px" }}>
-      <Link href="/" className="mono" style={{ color: "var(--muted)" }}>← gatewayforai</Link>
-      <h1 style={{ marginTop: 16 }}>Privacy</h1>
-      <p style={{ color: "var(--muted)" }}>The short version: we are a pipe, not a database.</p>
+      <Link href="/" className="mono" style={{ color: "var(--muted)" }}>← yapaygecit</Link>
+      <h1 style={{ marginTop: 16 }}>Gizlilik</h1>
+      <p style={{ color: "var(--muted)" }}>Kısa versiyonu: biz bir boru hattıyız, veritabanı değil.</p>
 
-      <h2 style={{ fontSize: 20 }}>What we never store</h2>
+      <h2 style={{ fontSize: 20 }}>Hiçbir zaman saklamadıklarımız</h2>
       <p style={{ color: "var(--muted)" }}>
-        Your prompts, your model responses, your users&apos; data. Requests stream through the
-        gateway to the provider you chose and are gone. There is no logging of request or
-        response bodies, anywhere, ever. Don&apos;t take our word for it — the gateway is open
-        source; verify at{" "}
-        <a href="https://github.com/eruo005-dev/gatewayforai-com" style={{ color: "var(--accent)" }}>
-          github.com/eruo005-dev/gatewayforai-com
+        İstemleriniz, model yanıtlarınız, kullanıcılarınızın verileri. İstekler ağ geçidinden
+        seçtiğiniz sağlayıcıya akarak geçer ve gider. İstek veya yanıt gövdelerinin hiçbir yerde,
+        hiçbir zaman günlüğü tutulmaz. Sadece bize güvenmenizi istemiyoruz — ağ geçidi açık
+        kaynak; doğrulayın:{" "}
+        <a href="https://github.com/eruo005-dev/yapaygecit" style={{ color: "var(--accent)" }}>
+          github.com/eruo005-dev/yapaygecit
         </a>.
       </p>
 
-      <h2 style={{ fontSize: 20 }}>What we store</h2>
+      <h2 style={{ fontSize: 20 }}>Sakladıklarımız</h2>
       <p style={{ color: "var(--muted)" }}>
-        (1) Your provider API keys, encrypted with AES-256-GCM — decrypted only in memory to
-        call providers on your behalf, never logged, never displayed after creation.
-        (2) A SHA-256 hash of your gateway key — we cannot recover the key itself.
-        (3) Daily aggregate counters (request / error / fallback counts per provider),
-        kept 30 days, used only to show you your usage.
+        (1) Sağlayıcı API anahtarlarınız, AES-256-GCM ile şifreli — yalnızca sizin adınıza
+        sağlayıcıları çağırmak için bellekte çözülür, hiçbir zaman günlüğe kaydedilmez,
+        oluşturulduktan sonra bir daha gösterilmez.
+        (2) Geçit anahtarınızın SHA-256 karma değeri — anahtarın kendisini kurtaramayız.
+        (3) Günlük toplam sayaçlar (sağlayıcı başına istek / hata / yük devretme sayıları),
+        30 gün boyunca saklanır, yalnızca kullanımınızı göstermek için kullanılır.
       </p>
 
-      <h2 style={{ fontSize: 20 }}>Deletion</h2>
+      <h2 style={{ fontSize: 20 }}>Silme</h2>
       <p style={{ color: "var(--muted)" }}>
-        Delete your config at <Link href="/manage" style={{ color: "var(--accent)" }}>/manage</Link> any
-        time — keys and counters are removed immediately and irrecoverably.
+        Yapılandırmanızı istediğiniz zaman{" "}
+        <Link href="/manage" style={{ color: "var(--accent)" }}>/manage</Link> adresinden silin
+        — anahtarlar ve sayaçlar anında ve geri döndürülemez biçimde kaldırılır.
       </p>
 
-      <h2 style={{ fontSize: 20 }}>Third parties</h2>
+      <h2 style={{ fontSize: 20 }}>Üçüncü taraflar</h2>
       <p style={{ color: "var(--muted)" }}>
-        Hosting: Vercel. Storage: Upstash (Redis). Your traffic additionally reaches the LLM
-        providers you configured, under their terms.
+        Barındırma: Vercel. Depolama: Upstash (Redis). Trafiğiniz aynı zamanda yapılandırdığınız
+        LLM sağlayıcılarına ulaşır; bu sağlayıcıların kendi şartları geçerlidir.
       </p>
     </main>
   );
