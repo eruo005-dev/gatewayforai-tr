@@ -90,7 +90,7 @@ export default function Start() {
   }
 
   // TR örneği: barındırılan TR örneği henüz ayrıca dağıtılmadığından çalışan mevcut URL kullanılıyor
-  const HOSTED_URL = "https://gatewayforai-pq8sxjetz-support-6002s-projects.vercel.app/v1";
+  const HOSTED_URL = "https://gatewayforai.com/v1";
 
   const snippet = (key: string) => ({
     js: `import OpenAI from "openai";

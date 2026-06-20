@@ -45,7 +45,7 @@ import OpenAI from "openai";
 
 const openai = new OpenAI({
   apiKey: "gw_live_...",                                                  // ağ geçidi anahtarınız
-  baseURL: "https://gatewayforai-pq8sxjetz-support-6002s-projects.vercel.app/v1",
+  baseURL: "https://gatewayforai.com/v1",
 });
 
 const res = await openai.chat.completions.create({
@@ -54,15 +54,12 @@ const res = await openai.chat.completions.create({
 });
 ```
 
-> Özel alan adı **gatewayforai.com** için DNS henüz bekleniyor; şimdilik yukarıdaki
-> Vercel adresini kullanın.
-
 Bir yapılandırma oluşturup (`gw_live_…` anahtarınızı alarak)
-[`/start`](https://gatewayforai-pq8sxjetz-support-6002s-projects.vercel.app/start)
+[`/start`](https://gatewayforai.com/start)
 sayfasından ya da curl ile başlayabilirsiniz:
 
 ```bash
-curl -X POST https://gatewayforai-pq8sxjetz-support-6002s-projects.vercel.app/api/config \
+curl -X POST https://gatewayforai.com/api/config \
   -H "content-type: application/json" \
   -d '{"providers":{"openai":"sk-...","anthropic":"sk-ant-..."}}'
 # → gw_live_... anahtarınızı YALNIZCA BİR KEZ döndürür. Saklayın; yalnızca SHA-256 özeti tutulur.

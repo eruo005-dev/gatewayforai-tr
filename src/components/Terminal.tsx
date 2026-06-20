@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 // YapayGeçit demo — barındırılan çalışan gateway URL'i kullanılıyor
 const SCRIPT = [
   { cls: "c-dim", text: "$ " },
-  { cls: "c-cmd", text: "curl https://gatewayforai-pq8sxjetz-support-6002s-projects.vercel.app/v1/chat/completions \\\n" },
+  { cls: "c-cmd", text: "curl https://gatewayforai.com/v1/chat/completions \\\n" },
   { cls: "c-cmd", text: '    -H "Authorization: Bearer gw_live_x9K2…" \\\n' },
   { cls: "c-cmd", text: '    -d \'{"model": "auto", "messages": [{"role": "user", "content": "merhaba"}]}\'\n\n' },
   { cls: "c-dim", text: "< HTTP/2 200\n" },

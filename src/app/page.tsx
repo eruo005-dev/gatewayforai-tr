@@ -176,7 +176,7 @@ export default function Home() {
               <h3>İki satır kod değiştirin</h3>
               <p style={{ color: "var(--muted)", fontSize: 14.5 }}>
                 {/* Türkçe örnek; barındırılan TR örneği henüz ayrıca dağıtılmadığından mevcut çalışan URL kullanılıyor */}
-                baseURL&apos;yi https://gatewayforai-pq8sxjetz-support-6002s-projects.vercel.app/v1 olarak ayarlayın,
+                baseURL&apos;yi https://gatewayforai.com/v1 olarak ayarlayın,
                 geçit anahtarınızı kullanın, modeli &quot;auto&quot; olarak belirleyin. Bitti.
               </p>
             </div>
